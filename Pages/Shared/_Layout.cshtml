@@ -1,0 +1,149 @@
+﻿@{
+    var currentPage = ViewContext.RouteData.Values["page"]?.ToString() ?? "";
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] | The Well Rounded Host</title>
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body style="background: #F4F5F7;">
+    <div class="finexy_shell">
+        <!-- Slim Left Icon Rail (Matching Finexy Reference Image) -->
+        <aside class="finexy_icon_rail">
+            <!-- Top Controls: Light / Dark Mode -->
+            <div class="rail_top_actions">
+                <div class="rail_icon_btn" title="Light Mode">
+                    <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <circle cx="12" cy="12" r="5" stroke-width="2" />
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 1v2m0 18v2M4.22 4.22l1.42 1.42m12.72 12.72l1.42 1.42M1 12h2m18 0h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" />
+                    </svg>
+                </div>
+                <div class="rail_icon_btn" title="Dark Mode">
+                    <svg width="19" height="19" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+                    </svg>
+                </div>
+            </div>
+
+            <!-- Centered Shortcuts Group (Matching Reference Grid & Icons) -->
+            <nav class="rail_center_nav">
+                <!-- Overview Dashboard -->
+                <a href="/Dashboard" class="rail_icon_btn @(currentPage == "/Dashboard" ? "active" : "")" title="Executive Overview">
+                    <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" />
+                    </svg>
+                </a>
+
+                <!-- Master Calendar -->
+                <a href="/Calendar" class="rail_icon_btn @(currentPage == "/Calendar" ? "active" : "")" title="Celebration Calendar">
+                    <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                    </svg>
+                </a>
+
+                <!-- Bookings Ledger -->
+                <a href="/Bookings" class="rail_icon_btn @(currentPage == "/Bookings" ? "active" : "")" title="Bookings Registry">
+                    <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01" />
+                    </svg>
+                </a>
+
+                <!-- Packages & Services -->
+                <a href="/Services" class="rail_icon_btn @(currentPage == "/Services" ? "active" : "")" title="Packages Catalog">
+                    <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />
+                    </svg>
+                </a>
+
+                <!-- Crew & Payroll -->
+                <a href="/Crew" class="rail_icon_btn @(currentPage == "/Crew" ? "active" : "")" title="Crew Attendance & Payroll">
+                    <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                </a>
+
+                <!-- Staff Coordinator Portal -->
+                <a href="/Staff" class="rail_icon_btn @(currentPage == "/Staff" ? "active" : "")" title="Staff Portal">
+                    <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" />
+                    </svg>
+                </a>
+
+                <!-- Settings -->
+                <div class="rail_icon_btn" title="Business Settings">
+                    <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+                        <circle cx="12" cy="12" r="3" stroke-width="2" />
+                    </svg>
+                </div>
+            </nav>
+
+            <!-- Bottom Actions: Help & Launching Site -->
+            <div class="rail_bottom_actions">
+                <div class="rail_icon_btn" title="Help & Documentation">
+                    <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <circle cx="12" cy="12" r="9" stroke-width="2" />
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 17h.01M12 14a2 2 0 10-2-2" />
+                    </svg>
+                </div>
+                <a href="/Reserve" target="_blank" class="rail_icon_btn" title="Open Launching Booking Site">
+                    <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                    </svg>
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Workspace Canvas -->
+        <div class="finexy_canvas">
+            <!-- Top Pill Navbar (Matching Reference Image) -->
+            <header class="finexy_top_navbar">
+                <div class="navbar_brand_group">
+                    <div class="brand_orange_badge">W</div>
+                    <span class="brand_title_name">The Well Rounded Host</span>
+                </div>
+
+                <div class="navbar_center_pills">
+                    <a href="/Dashboard" class="nav_pill_btn @(currentPage == "/Dashboard" ? "active" : "")">Overview</a>
+                    <a href="/Bookings" class="nav_pill_btn @(currentPage == "/Bookings" ? "active" : "")">Bookings</a>
+                    <a href="/Calendar" class="nav_pill_btn @(currentPage == "/Calendar" ? "active" : "")">Calendar</a>
+                    <a href="/Services" class="nav_pill_btn @(currentPage == "/Services" ? "active" : "")">Packages</a>
+                    <a href="/Crew" class="nav_pill_btn @(currentPage == "/Crew" ? "active" : "")">Payroll</a>
+                    <a href="/Staff" class="nav_pill_btn" style="color: var(--brand_coral);">Staff Portal &rarr;</a>
+                </div>
+
+                <div class="navbar_right_profile">
+                    <div class="icon_circle_btn" title="Search Operations">
+                        <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                        </svg>
+                    </div>
+                    <div class="icon_circle_btn" title="Notifications">
+                        <span class="badge_red_dot"></span>
+                        <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />
+                        </svg>
+                    </div>
+                    <div class="profile_user_pill">
+                        <div class="profile_avatar_img">SJ</div>
+                        <div class="profile_user_info">
+                            <h4>Sir Jeff</h4>
+                            <span>Master Host & Founder</span>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Render Body of Pages -->
+            <main>
+                @RenderBody()
+            </main>
+        </div>
+    </div>
+
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

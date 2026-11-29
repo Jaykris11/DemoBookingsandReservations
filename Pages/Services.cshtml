@@ -1,0 +1,69 @@
+@page
+@model WellRoundedHost.Pages.ServicesModel
+@{
+    ViewData["Title"] = "Packages & Service Offerings";
+}
+
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+    <div>
+        <h1 style="font-size: 1.6rem; font-weight: 800; color: var(--text_primary);">
+            Hosting & Event Coordination Packages
+        </h1>
+        <p style="font-size: 0.8rem; color: var(--text_secondary); margin-top: 2px;">
+            Signature hosting packages designed by Sir Jeff for weddings, debuts, and corporate affairs
+        </p>
+    </div>
+    <a href="/Reserve" target="_blank" class="btn_black_pill" style="padding: 8px 18px; font-size: 0.76rem; background: var(--brand_coral);">
+        + Client Booking Site
+    </a>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px;">
+    @foreach (var pkg in Model.Packages)
+    {
+        <div style="background: #FFFFFF; border: 1px solid var(--border_fine); border-radius: 20px; padding: 26px; box-shadow: var(--shadow_card); display: flex; flex-direction: column; justify-content: space-between;">
+            <div>
+                <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+                    <div>
+                        <span style="font-size: 0.68rem; font-weight: 800; text-transform: uppercase; color: var(--brand_coral); letter-spacing: 0.08em;">
+                            @pkg.Duration
+                        </span>
+                        <h3 style="font-family: var(--font_serif); font-size: 1.35rem; font-weight: 700; color: var(--text_primary); margin-top: 4px;">
+                            @pkg.Name
+                        </h3>
+                    </div>
+                    <div style="text-align: right;">
+                        <div style="font-size: 1.55rem; font-weight: 800; color: var(--text_primary);">$@pkg.Price.ToString("N0")</div>
+                        <span style="font-size: 0.68rem; color: var(--text_muted);">Fixed Package Rate</span>
+                    </div>
+                </div>
+
+                <p style="font-size: 0.82rem; color: var(--text_secondary); margin: 12px 0 18px 0; line-height: 1.5;">
+                    @pkg.Tagline
+                </p>
+
+                <div style="border-top: 1px solid var(--border_fine); padding-top: 16px;">
+                    <span style="font-size: 0.72rem; font-weight: 800; color: var(--text_primary); text-transform: uppercase; letter-spacing: 0.05em; display: block; margin-bottom: 10px;">
+                        Included In Package:
+                    </span>
+                    <div style="font-size: 0.78rem; color: var(--text_secondary); line-height: 1.6;">
+                        @foreach (var inc in pkg.Inclusions.Split(','))
+                        {
+                            <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 6px;">
+                                <span style="color: var(--brand_emerald); font-weight: 800;">✓</span>
+                                <span>@inc.Trim()</span>
+                            </div>
+                        }
+                    </div>
+                </div>
+            </div>
+
+            <div style="margin-top: 22px; padding-top: 16px; border-top: 1px solid var(--border_fine); display: flex; justify-content: space-between; align-items: center;">
+                <span style="font-size: 0.74rem; color: var(--text_muted);">50% deposit required upon confirmation</span>
+                <a href="/Reserve" target="_blank" class="btn_outline_pill" style="font-size: 0.76rem; padding: 6px 14px;">
+                    Select In Booking Site &rarr;
+                </a>
+            </div>
+        </div>
+    }
+</div>

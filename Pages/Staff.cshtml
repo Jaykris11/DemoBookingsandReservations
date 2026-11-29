@@ -1,0 +1,336 @@
+@page
+@model WellRoundedHost.Pages.StaffModel
+@{
+    Layout = null; // Dedicated standalone staff portal layout
+    ViewData["Title"] = "Staff Operations & Payroll Portal • The Well Rounded Host";
+    var member = Model.CurrentCrew;
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"]</title>
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <style>
+        .staff_body {
+            background-color: #F4F5F7;
+            color: #121417;
+            font-family: var(--font_ui);
+            min-height: 100vh;
+            padding: 24px;
+        }
+        .staff_container {
+            max-width: 1140px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        .staff_header_nav {
+            background: #FFFFFF;
+            border-radius: 20px;
+            padding: 16px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: var(--shadow_card);
+        }
+        .staff_metric_grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+        }
+        .staff_kpi_card {
+            background: #FFFFFF;
+            border: 1px solid var(--border_fine);
+            border-radius: 18px;
+            padding: 20px;
+            box-shadow: var(--shadow_card);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .notification_invitation_box {
+            background: #FFF0EB;
+            border: 2px solid var(--brand_coral);
+            border-radius: 20px;
+            padding: 22px 24px;
+            box-shadow: 0 4px 20px rgba(255, 91, 38, 0.15);
+        }
+    </style>
+</head>
+<body class="staff_body">
+    <div class="staff_container">
+        <!-- Staff Header Bar -->
+        <header class="staff_header_nav">
+            <div style="display: flex; align-items: center; gap: 12px;">
+                <div class="brand_orange_badge">W</div>
+                <div>
+                    <h2 style="font-size: 1.05rem; font-weight: 800; margin: 0; color: var(--text_primary);">
+                        The Well Rounded Host • Crew Portal
+                    </h2>
+                    <span style="font-size: 0.68rem; color: var(--text_muted); font-weight: 700; text-transform: uppercase;">
+                        Staff Attendance, Schedule & Personal Payroll
+                    </span>
+                </div>
+            </div>
+
+            <!-- Staff Member Switcher Dropdown (Allows demoing different coordinators) -->
+            <div style="display: flex; align-items: center; gap: 16px;">
+                <form method="get" id="staffSwitchForm" style="display: flex; align-items: center; gap: 8px;">
+                    <span style="font-size: 0.72rem; font-weight: 700; color: var(--text_secondary);">Logged in as:</span>
+                    <select name="CrewId" onchange="document.getElementById('staffSwitchForm').submit();" style="padding: 7px 12px; border: 1px solid var(--border_fine); border-radius: 9999px; font-size: 0.76rem; font-weight: 700; background: #F8F9FA; cursor: pointer;">
+                        @foreach (var c in Model.AllCrew)
+                        {
+                            <option value="@c.Id" selected="@(c.Id == Model.CrewId)">
+                                @c.Name (@c.RoleTitle)
+                            </option>
+                        }
+                    </select>
+                </form>
+
+                <div class="profile_user_pill" style="border: none; background: #F4F5F7;">
+                    <div class="profile_avatar_img" style="background: var(--brand_coral);">
+                        @(member?.AvatarInitials ?? "ST")
+                    </div>
+                    <div class="profile_user_info">
+                        <h4>@(member?.Name ?? "Staff Member")</h4>
+                        <span>@(member?.RoleTitle ?? "Event Coordinator")</span>
+                    </div>
+                </div>
+
+                <a href="/Dashboard" class="btn_outline_pill" style="padding: 7px 14px; font-size: 0.72rem;">
+                    Admin Switch &rarr;
+                </a>
+            </div>
+        </header>
+
+        <!-- Greeting & Notifications Banner -->
+        <div>
+            <h1 style="font-size: 1.6rem; font-weight: 800; color: var(--text_primary);">
+                Welcome, @(member?.Name ?? "Team Member")
+            </h1>
+            <p style="font-size: 0.8rem; color: var(--text_secondary); margin-top: 2px;">
+                Here is your current celebration assignment schedule, pending requests from Sir Jeff, and payroll ledger.
+            </p>
+        </div>
+
+        @if (Model.PendingInvitations.Any())
+        {
+            <div class="notification_invitation_box">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+                    <div style="display: flex; align-items: center; gap: 8px;">
+                        <span style="font-size: 1.2rem;">🔔</span>
+                        <strong style="color: var(--brand_coral); font-size: 0.95rem;">
+                            Action Required: New Event Attendance Request (@Model.PendingInvitations.Count)
+                        </strong>
+                    </div>
+                    <span style="background: var(--brand_coral); color: #FFFFFF; font-size: 0.68rem; font-weight: 800; padding: 2px 8px; border-radius: 9999px;">
+                        From Sir Jeff
+                    </span>
+                </div>
+
+                @foreach (var req in Model.PendingInvitations)
+                {
+                    <div style="background: #FFFFFF; border-radius: 14px; padding: 18px; margin-top: 10px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px;">
+                        <div>
+                            <div style="font-size: 0.72rem; font-weight: 800; color: var(--brand_coral); font-family: monospace;">
+                                @(req.Booking?.BookingReference ?? "WRH_EVENT")
+                            </div>
+                            <h3 style="font-family: var(--font_serif); font-size: 1.15rem; font-weight: 700; color: var(--text_primary); margin: 3px 0;">
+                                @(req.Booking?.ClientNames ?? "Wedding Celebration")
+                            </h3>
+                            <div style="font-size: 0.76rem; color: var(--text_secondary);">
+                                <strong>Date:</strong> @(req.Booking?.EventDate.ToString("MMMM dd, yyyy") ?? "Upcoming") • 
+                                <strong>Time:</strong> @(req.Booking?.TimeSlot ?? "Reception") • 
+                                <strong>Venue:</strong> @(req.Booking?.VenueName ?? "Private Estate"), @(req.Booking?.CityLocation ?? "Metro Manila")
+                            </div>
+                            <div style="font-size: 0.72rem; color: var(--brand_emerald); font-weight: 700; margin-top: 4px;">
+                                Role: @req.RoleInEvent • Compensation Offered: $@req.FeeOffered.ToString("N0")
+                            </div>
+                        </div>
+
+                        <div style="display: flex; gap: 10px;">
+                            <form method="post" asp-page-handler="Respond">
+                                <input type="hidden" name="assignmentId" value="@req.Id" />
+                                <input type="hidden" name="decision" value="Accept" />
+                                <input type="hidden" name="CrewId" value="@Model.CrewId" />
+                                <button type="submit" class="btn_black_pill" style="background: #0E7051; padding: 9px 18px; font-size: 0.76rem;">
+                                    ✓ Accept Assignment
+                                </button>
+                            </form>
+
+                            <form method="post" asp-page-handler="Respond">
+                                <input type="hidden" name="assignmentId" value="@req.Id" />
+                                <input type="hidden" name="decision" value="Decline" />
+                                <input type="hidden" name="CrewId" value="@Model.CrewId" />
+                                <button type="submit" class="btn_outline_pill" style="padding: 9px 16px; font-size: 0.76rem; color: var(--brand_coral);">
+                                    Decline
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                }
+            </div>
+        }
+
+        <!-- 4 Staff Dashboard Metric Cards -->
+        <div class="staff_metric_grid">
+            <div class="staff_kpi_card">
+                <span style="font-size: 0.68rem; font-weight: 800; color: var(--text_muted); text-transform: uppercase;">
+                    Total Earned to Date
+                </span>
+                <div style="font-size: 1.8rem; font-weight: 800; color: var(--text_primary); margin: 6px 0;">
+                    $@(member?.TotalEarnings.ToString("N0") ?? "0")
+                </div>
+                <div style="font-size: 0.7rem; font-weight: 700; color: var(--brand_emerald);">
+                    100% Disbursed on schedule
+                </div>
+            </div>
+
+            <div class="staff_kpi_card">
+                <span style="font-size: 0.68rem; font-weight: 800; color: var(--text_muted); text-transform: uppercase;">
+                    Completed Celebrations
+                </span>
+                <div style="font-size: 1.8rem; font-weight: 800; color: var(--text_primary); margin: 6px 0;">
+                    @(member?.CompletedEventsCount ?? 0) Events
+                </div>
+                <div style="font-size: 0.7rem; font-weight: 700; color: var(--text_secondary);">
+                    Lead Event Production
+                </div>
+            </div>
+
+            <div class="staff_kpi_card">
+                <span style="font-size: 0.68rem; font-weight: 800; color: var(--text_muted); text-transform: uppercase;">
+                    Per Event Pay Rate
+                </span>
+                <div style="font-size: 1.8rem; font-weight: 800; color: var(--text_primary); margin: 6px 0;">
+                    $@(member?.RatePerEvent.ToString("N0") ?? "0")
+                </div>
+                <div style="font-size: 0.7rem; font-weight: 700; color: var(--brand_coral);">
+                    Standard Event Rate
+                </div>
+            </div>
+
+            <div class="staff_kpi_card">
+                <span style="font-size: 0.68rem; font-weight: 800; color: var(--text_muted); text-transform: uppercase;">
+                    Reliability & Performance
+                </span>
+                <div style="font-size: 1.8rem; font-weight: 800; color: var(--text_primary); margin: 6px 0;">
+                    @(member?.PerformanceScore ?? "99.4%")
+                </div>
+                <div style="font-size: 0.7rem; font-weight: 700; color: var(--brand_emerald);">
+                    Top Tier Coordinator
+                </div>
+            </div>
+        </div>
+
+        <!-- My Confirmed Event Run of Show & Schedule -->
+        <div style="background: #FFFFFF; border-radius: 20px; padding: 24px; box-shadow: var(--shadow_card);">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+                <div>
+                    <h3 style="font-size: 1.05rem; font-weight: 800; color: var(--text_primary);">
+                        My Confirmed Event Run of Show
+                    </h3>
+                    <p style="font-size: 0.74rem; color: var(--text_secondary); margin-top: 2px;">
+                        Upcoming weddings and milestone receptions you are designated to coordinate
+                    </p>
+                </div>
+                <span class="badge_dot_status status_confirmed">
+                    <span class="dot_indicator"></span> Active Schedule
+                </span>
+            </div>
+
+            @if (!Model.ConfirmedSchedule.Any())
+            {
+                <div style="text-align: center; padding: 30px; color: var(--text_muted); font-size: 0.8rem;">
+                    No upcoming confirmed events. Check pending requests above or contact Sir Jeff.
+                </div>
+            }
+            else
+            {
+                <table class="finexy_data_table">
+                    <thead>
+                        <tr>
+                            <th>Event Ref</th>
+                            <th>Celebration / Couple</th>
+                            <th>Date & Call Time</th>
+                            <th>Venue & Location</th>
+                            <th>Assigned Role</th>
+                            <th>Event Compensation</th>
+                            <th style="text-align: right;">Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model.ConfirmedSchedule)
+                        {
+                            <tr>
+                                <td style="font-weight: 800; color: var(--brand_coral); font-family: monospace;">
+                                    @(item.Booking?.BookingReference ?? "WRH_000")
+                                </td>
+                                <td>
+                                    <div style="font-weight: 800; color: var(--text_primary);">@(item.Booking?.ClientNames ?? "Wedding")</div>
+                                    <div style="font-size: 0.68rem; color: var(--text_muted);">@(item.Booking?.EventType ?? "Reception")</div>
+                                </td>
+                                <td>
+                                    <div style="font-weight: 700; color: var(--text_primary);">@(item.Booking?.EventDate.ToString("dd MMMM yyyy") ?? "Date")</div>
+                                    <div style="font-size: 0.68rem; color: var(--text_muted);">@(item.Booking?.TimeSlot ?? "05:00 PM to 10:00 PM")</div>
+                                </td>
+                                <td>
+                                    <div style="font-weight: 600; color: var(--text_primary);">@(item.Booking?.VenueName ?? "Venue")</div>
+                                    <div style="font-size: 0.68rem; color: var(--text_muted);">@(item.Booking?.CityLocation ?? "City")</div>
+                                </td>
+                                <td>
+                                    <span style="font-weight: 700; color: var(--brand_obsidian);">@item.RoleInEvent</span>
+                                </td>
+                                <td>
+                                    <strong style="color: var(--brand_emerald);">$@item.FeeOffered.ToString("N0")</strong>
+                                </td>
+                                <td style="text-align: right;">
+                                    <span class="status_pill_dot status_confirmed">
+                                        <span class="dot_mark"></span> Accepted
+                                    </span>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            }
+        </div>
+
+        <!-- Personal Payroll & Payslip Breakdown -->
+        <div style="background: #FFFFFF; border-radius: 20px; padding: 24px; box-shadow: var(--shadow_card);">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+                <div>
+                    <h3 style="font-size: 1.05rem; font-weight: 800; color: var(--text_primary);">
+                        Personal Payroll & Compensation Ledger
+                    </h3>
+                    <p style="font-size: 0.74rem; color: var(--text_secondary); margin-top: 2px;">
+                        Itemized log of event compensation, coordinator fees, and historical payouts
+                    </p>
+                </div>
+                <div style="text-align: right;">
+                    <span style="font-size: 0.68rem; font-weight: 800; color: var(--text_muted); text-transform: uppercase;">Historical Payout Total</span>
+                    <div style="font-size: 1.25rem; font-weight: 800; color: var(--brand_emerald);">$@(member?.TotalEarnings.ToString("N0") ?? "0")</div>
+                </div>
+            </div>
+
+            <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 16px;">
+                <div style="background: #FAFAFA; border: 1px solid var(--border_fine); border-radius: 12px; padding: 14px;">
+                    <span style="font-size: 0.68rem; color: var(--text_muted); font-weight: 700;">PAYMENT METHOD</span>
+                    <div style="font-weight: 800; font-size: 0.84rem; margin-top: 2px;">Direct Bank Transfer / GCash</div>
+                </div>
+                <div style="background: #FAFAFA; border: 1px solid var(--border_fine); border-radius: 12px; padding: 14px;">
+                    <span style="font-size: 0.68rem; color: var(--text_muted); font-weight: 700;">PAYROLL SCHEDULE</span>
+                    <div style="font-weight: 800; font-size: 0.84rem; margin-top: 2px;">Next Day Post Event Disbursement</div>
+                </div>
+                <div style="background: #FAFAFA; border: 1px solid var(--border_fine); border-radius: 12px; padding: 14px;">
+                    <span style="font-size: 0.68rem; color: var(--text_muted); font-weight: 700;">EVENT TAX COMPLIANCE</span>
+                    <div style="font-weight: 800; font-size: 0.84rem; margin-top: 2px; color: var(--brand_emerald);">Cleared & Fully Tracked</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

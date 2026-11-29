@@ -1,0 +1,255 @@
+@page
+@model WellRoundedHost.Pages.BookingsModel
+@{
+    ViewData["Title"] = "Event Bookings Master Register";
+}
+
+<!-- Top Action Header -->
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+    <div>
+        <h1 style="font-size: 1.6rem; font-weight: 800; color: var(--text_primary);">
+            Event Bookings & Master Reservations
+        </h1>
+        <p style="font-size: 0.8rem; color: var(--text_secondary); margin-top: 2px;">
+            Comprehensive registry of booked celebrations, venues, payments, and assigned coordinators
+        </p>
+    </div>
+    <div style="display: flex; gap: 10px;">
+        <a href="/Reserve" target="_blank" class="btn_outline_pill" style="padding: 9px 16px; font-size: 0.78rem;">
+            + Launching Booking Site
+        </a>
+        <a href="/Calendar" class="btn_black_pill" style="padding: 9px 18px; font-size: 0.78rem;">
+            Calendar Schedule
+        </a>
+    </div>
+</div>
+
+<!-- Table Card Panel -->
+<div class="finexy_table_panel">
+    <!-- Filter Pills and Search Bar -->
+    <div style="display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; margin-bottom: 20px;">
+        <div style="display: flex; gap: 8px;">
+            <a href="/Bookings" class="btn_outline_pill @(string.IsNullOrEmpty(Model.FilterStatus) || Model.FilterStatus == "All" ? "btn_black_pill" : "")" style="padding: 6px 14px; font-size: 0.74rem;">
+                All Bookings (@Model.Bookings.Count)
+            </a>
+            <a href="/Bookings?FilterStatus=Confirmed" class="btn_outline_pill @(Model.FilterStatus == "Confirmed" ? "btn_black_pill" : "")" style="padding: 6px 14px; font-size: 0.74rem;">
+                Confirmed
+            </a>
+            <a href="/Bookings?FilterStatus=Pending Deposit" class="btn_outline_pill @(Model.FilterStatus == "Pending Deposit" ? "btn_black_pill" : "")" style="padding: 6px 14px; font-size: 0.74rem;">
+                Pending Deposit
+            </a>
+            <a href="/Bookings?FilterStatus=In Progress" class="btn_outline_pill @(Model.FilterStatus == "In Progress" ? "btn_black_pill" : "")" style="padding: 6px 14px; font-size: 0.74rem;">
+                In Progress
+            </a>
+        </div>
+
+        <form method="get" style="display: flex; gap: 8px; align-items: center;">
+            <input type="hidden" name="FilterStatus" value="@Model.FilterStatus" />
+            <input type="text" name="SearchQuery" value="@Model.SearchQuery" placeholder="Search couple, venue, or reference..." style="padding: 9px 18px; border: 1px solid var(--border_fine); border-radius: var(--radius_pill); font-size: 0.78rem; width: 280px; background: #FAFAFA;" />
+            <button type="submit" class="btn_search_submit">
+                <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                </svg>
+                Search
+            </button>
+            @if (!string.IsNullOrWhiteSpace(Model.SearchQuery))
+            {
+                <a href="/Bookings?FilterStatus=@Model.FilterStatus" class="btn_outline_pill" style="padding: 7px 14px; font-size: 0.74rem;">Clear</a>
+            }
+        </form>
+    </div>
+
+    <!-- Data Table -->
+    <table class="finexy_data_table">
+        <thead>
+            <tr>
+                <th>Booking Ref</th>
+                <th>Celebration / Couple</th>
+                <th>Event Date & Call Time</th>
+                <th>Venue & City</th>
+                <th>Package Chosen</th>
+                <th>Financial Ledger</th>
+                <th>Status</th>
+                <th style="text-align: right;">Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var b in Model.Bookings)
+            {
+                <tr style="cursor: pointer;" onclick="openBookingModal(@b.Id, '@b.BookingReference', '@b.ClientNames', '@b.EventType', '@b.EventDate.ToString("MMMM dd, yyyy")', '@b.TimeSlot', '@b.VenueName', '@b.CityLocation', '@b.TotalAmount.ToString("N0")', '@b.DepositPaid.ToString("N0")', '@b.BalanceDue.ToString("N0")', '@b.BookingStatus', '@(b.Package?.Name ?? "Custom Event")', '@b.ClientPhone', '@b.ClientEmail', '@b.SpecialRequests')">
+                    <td style="font-weight: 800; color: var(--brand_coral); font-family: monospace;">
+                        @b.BookingReference
+                    </td>
+                    <td>
+                        <div style="font-weight: 800; color: var(--text_primary); font-size: 0.85rem;">@b.ClientNames</div>
+                        <div style="color: var(--text_secondary); font-size: 0.7rem;">@b.EventType</div>
+                    </td>
+                    <td>
+                        <div style="font-weight: 700; color: var(--text_primary);">@b.EventDate.ToString("MMMM dd, yyyy")</div>
+                        <div style="color: var(--text_muted); font-size: 0.7rem;">@b.TimeSlot</div>
+                    </td>
+                    <td>
+                        <div style="font-weight: 600; color: var(--text_primary);">@b.VenueName</div>
+                        <div style="color: var(--text_muted); font-size: 0.7rem;">@b.CityLocation</div>
+                    </td>
+                    <td>
+                        <span style="font-weight: 700; color: var(--text_primary);">@(b.Package?.Name ?? "Custom Event")</span>
+                    </td>
+                    <td>
+                        <div style="font-weight: 800; color: var(--text_primary);">$@b.TotalAmount.ToString("N0") Total</div>
+                        <div style="font-size: 0.7rem; color: var(--brand_emerald);">Deposit: $@b.DepositPaid.ToString("N0")</div>
+                    </td>
+                    <td>
+                        @if (b.BookingStatus == "Confirmed")
+                        {
+                            <span class="status_pill_dot status_confirmed">
+                                <span class="dot_mark"></span> Confirmed
+                            </span>
+                        }
+                        else if (b.BookingStatus == "In Progress")
+                        {
+                            <span class="status_pill_dot status_inprogress">
+                                <span class="dot_mark"></span> In Progress
+                            </span>
+                        }
+                        else if (b.BookingStatus == "Completed")
+                        {
+                            <span class="status_pill_dot status_completed">
+                                <span class="dot_mark"></span> Completed
+                            </span>
+                        }
+                        else
+                        {
+                            <span class="status_pill_dot status_pending">
+                                <span class="dot_mark"></span> Pending Deposit
+                            </span>
+                        }
+                    </td>
+                    <td style="text-align: right; white-space: nowrap;">
+                        <button type="button" class="btn_action_view" style="margin-right: 6px;" onclick="event.stopPropagation(); openBookingModal(@b.Id, '@b.BookingReference', '@b.ClientNames', '@b.EventType', '@b.EventDate.ToString("MMMM dd, yyyy")', '@b.TimeSlot', '@b.VenueName', '@b.CityLocation', '@b.TotalAmount.ToString("N0")', '@b.DepositPaid.ToString("N0")', '@b.BalanceDue.ToString("N0")', '@b.BookingStatus', '@(b.Package?.Name ?? "Custom Event")', '@b.ClientPhone', '@b.ClientEmail', '@b.SpecialRequests')">
+                            Details & Assign &rarr;
+                        </button>
+
+                        <form method="post" asp-page-handler="UpdateStatus" style="display: inline-block;" onclick="event.stopPropagation();">
+                            <input type="hidden" name="id" value="@b.Id" />
+                            <input type="hidden" name="FilterStatus" value="@Model.FilterStatus" />
+                            <input type="hidden" name="SearchQuery" value="@Model.SearchQuery" />
+                            @if (b.BookingStatus != "Confirmed")
+                            {
+                                <input type="hidden" name="newStatus" value="Confirmed" />
+                                <button type="submit" class="btn_action_confirm">✓ Confirm</button>
+                            }
+                            else
+                            {
+                                <input type="hidden" name="newStatus" value="Pending Deposit" />
+                                <button type="submit" class="btn_action_pending">Set Pending</button>
+                            }
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+<!-- Clickable Event Details & Staff Assignment Popup Modal -->
+<div class="modal_backdrop" id="bookingModalBackdrop" onclick="closeBookingModal()">
+    <div class="modal_content_box" onclick="event.stopPropagation();">
+        <button type="button" class="modal_close_btn" onclick="closeBookingModal()">✕</button>
+
+        <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 6px;">
+            <span class="brand_orange_badge" style="width: 28px; height: 28px; font-size: 0.8rem;">W</span>
+            <span style="font-size: 0.7rem; font-weight: 800; color: var(--brand_coral); text-transform: uppercase;" id="bModalRef">WRH_000076</span>
+            <span class="status_pill_dot status_confirmed" id="bModalStatusBadge">Confirmed</span>
+        </div>
+
+        <h2 style="font-family: var(--font_serif); font-size: 1.45rem; font-weight: 700; color: var(--text_primary); margin-bottom: 4px;" id="bModalTitle">
+            Celebration Title
+        </h2>
+        <p style="font-size: 0.78rem; color: var(--text_secondary);" id="bModalEventType">
+            Wedding Reception
+        </p>
+
+        <!-- Event Details Grid -->
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px; background: #F8F9FA; border: 1px solid var(--border_fine); border-radius: 14px; padding: 16px; margin: 18px 0;">
+            <div>
+                <span style="font-size: 0.68rem; font-weight: 800; color: var(--text_muted); text-transform: uppercase;">Date & Time</span>
+                <div style="font-weight: 800; font-size: 0.84rem; color: var(--text_primary); margin-top: 2px;" id="bModalDateTime">December 14, 2026 • 05:00 PM to 10:00 PM</div>
+            </div>
+            <div>
+                <span style="font-size: 0.68rem; font-weight: 800; color: var(--text_muted); text-transform: uppercase;">Venue & Location</span>
+                <div style="font-weight: 800; font-size: 0.84rem; color: var(--text_primary); margin-top: 2px;" id="bModalVenue">The Glass Garden, Pasig City</div>
+            </div>
+            <div>
+                <span style="font-size: 0.68rem; font-weight: 800; color: var(--text_muted); text-transform: uppercase;">Selected Package</span>
+                <div style="font-weight: 800; font-size: 0.84rem; color: var(--text_primary); margin-top: 2px;" id="bModalPackage">The Well Rounded Wedding Bundle</div>
+            </div>
+            <div>
+                <span style="font-size: 0.68rem; font-weight: 800; color: var(--text_muted); text-transform: uppercase;">Financial Summary</span>
+                <div style="font-weight: 800; font-size: 0.84rem; color: var(--brand_emerald); margin-top: 2px;" id="bModalFinancials">$1,450 Total ($1,450 Paid)</div>
+            </div>
+            <div style="grid-column: span 2;">
+                <span style="font-size: 0.68rem; font-weight: 800; color: var(--text_muted); text-transform: uppercase;">Client Contact & Special Program Notes</span>
+                <div style="font-size: 0.76rem; color: var(--text_primary); margin-top: 3px;" id="bModalNotes">Phone: +63 917 842 1902 • Special Program Notes</div>
+            </div>
+        </div>
+
+        <!-- Crew & Staff Assignment Section -->
+        <div style="border-top: 1px solid var(--border_fine); padding-top: 16px; margin-top: 16px;">
+            <h4 style="font-size: 0.88rem; font-weight: 800; color: var(--text_primary); margin-bottom: 6px;">
+                Assign Crew Coordinators to this Celebration
+            </h4>
+            <p style="font-size: 0.72rem; color: var(--text_muted); margin-bottom: 12px;">
+                Request staff members to attend this celebration. They will receive an invitation on their Staff Portal to accept.
+            </p>
+
+            <form method="post" asp-page-handler="AssignCrew" style="background: #FAFAFA; border: 1px solid var(--border_fine); border-radius: 12px; padding: 14px; margin-bottom: 14px;">
+                <input type="hidden" name="AssignBookingId" id="bModalBookingIdInput" value="" />
+                <div style="display: grid; grid-template-columns: 1.4fr 1.4fr 1fr; gap: 10px; align-items: flex-end;">
+                    <div>
+                        <label style="display: block; font-size: 0.68rem; font-weight: 800; color: var(--text_secondary); margin-bottom: 4px;">Select Staff Member</label>
+                        <select name="AssignCrewId" style="width: 100%; padding: 8px 10px; border: 1px solid var(--border_fine); border-radius: 8px; font-size: 0.76rem; background: #FFFFFF;">
+                            @foreach (var c in Model.AvailableCrew)
+                            {
+                                <option value="@c.Id">@c.Name (@c.RoleTitle • $@c.RatePerEvent.ToString("N0"))</option>
+                            }
+                        </select>
+                    </div>
+                    <div>
+                        <label style="display: block; font-size: 0.68rem; font-weight: 800; color: var(--text_secondary); margin-bottom: 4px;">Role in Event</label>
+                        <input type="text" name="AssignRole" placeholder="e.g. Head Coordinator" value="Lead Event Coordinator" style="width: 100%; padding: 8px 10px; border: 1px solid var(--border_fine); border-radius: 8px; font-size: 0.76rem; background: #FFFFFF;" />
+                    </div>
+                    <div>
+                        <button type="submit" class="btn_modal_submit">
+                            + Send Request
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script>
+    function openBookingModal(id, ref, names, type, dateStr, timeSlot, venue, city, total, paid, balance, status, pkgName, phone, email, notes) {
+        document.getElementById('bModalBookingIdInput').value = id;
+        document.getElementById('bModalRef').innerText = ref;
+        document.getElementById('bModalTitle').innerText = names;
+        document.getElementById('bModalEventType').innerText = type + ' • ' + pkgName;
+        document.getElementById('bModalDateTime').innerText = dateStr + ' • ' + timeSlot;
+        document.getElementById('bModalVenue').innerText = venue + ', ' + city;
+        document.getElementById('bModalPackage').innerText = pkgName;
+        document.getElementById('bModalFinancials').innerText = '$' + total + ' Total ($' + paid + ' Paid • $' + balance + ' Balance Due)';
+        document.getElementById('bModalNotes').innerText = 'Phone: ' + phone + ' • Email: ' + email + (notes ? ' • Note: ' + notes : '');
+        
+        const badge = document.getElementById('bModalStatusBadge');
+        badge.innerText = status;
+        badge.className = 'status_pill_dot ' + (status === 'Confirmed' || status === 'Completed' ? 'status_confirmed' : (status === 'In Progress' ? 'status_inprogress' : 'status_pending'));
+
+        document.getElementById('bookingModalBackdrop').classList.add('active');
+    }
+
+    function closeBookingModal() {
+        document.getElementById('bookingModalBackdrop').classList.remove('active');
+    }
+</script>

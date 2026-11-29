@@ -1,0 +1,519 @@
+@page
+@model WellRoundedHost.Pages.DashboardModel
+@{
+    ViewData["Title"] = "Executive Command Dashboard";
+}
+
+<!-- Greeting Banner -->
+<div class="finexy_greeting_box">
+    <h1>Good morning, Sir Jeff</h1>
+    <p>Stay on top of your bookings, monitor event progress, and track reservation revenue.</p>
+</div>
+
+<!-- 3 Column Top Grid (Matching Finexy Reference) -->
+<div class="finexy_top_grid">
+    <!-- Column 1: Total Booking Value & Pass Cards -->
+    <div style="display: flex; flex-direction: column; gap: 14px;">
+        <div class="balance_card_container">
+            <div class="balance_header_row">
+                <span>Total Booking Value</span>
+                <div class="currency_pill_select">
+                    <span>USD $</span>
+                    <small>▼</small>
+                </div>
+            </div>
+
+            <div class="balance_big_value">$@Model.TotalGrossValue.ToString("N2")</div>
+
+            <div class="balance_trend_badge">
+                <span>↑ 18% than last month</span>
+            </div>
+
+            <!-- Wallets / Core Packages Row -->
+            <div style="margin-top: 6px;">
+                <div style="font-size: 0.72rem; font-weight: 700; color: var(--text_secondary); margin-bottom: 8px;">
+                    Packages | 3 Core Lines
+                </div>
+                <div class="wallets_sub_row">
+                    <div class="wallet_item_card">
+                        <span>Grand Luxury</span>
+                        <strong>$48,400.00</strong>
+                        <span style="color: var(--brand_emerald); font-size: 0.62rem;">Active</span>
+                    </div>
+                    <div class="wallet_item_card">
+                        <span>Wedding Bundle</span>
+                        <strong>$62,350.00</strong>
+                        <span style="color: var(--brand_emerald); font-size: 0.62rem;">Active</span>
+                    </div>
+                    <div class="wallet_item_card">
+                        <span>Signature MC</span>
+                        <strong>$24,750.00</strong>
+                        <span style="color: var(--brand_emerald); font-size: 0.62rem;">Active</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Seasonal Target Limit -->
+        <div class="spending_limit_box">
+            <div style="display: flex; justify-content: space-between; font-size: 0.74rem; font-weight: 700;">
+                <span>Seasonal Target Limit</span>
+                <span style="color: var(--brand_coral); font-weight: 800;">$34,500 booked</span>
+            </div>
+            <div class="spending_track_bar">
+                <div class="spending_fill_bar"></div>
+            </div>
+            <div style="display: flex; justify-content: space-between; font-size: 0.68rem; color: var(--text_muted);">
+                <span>$34,500 confirmed</span>
+                <span>$50,000 seasonal goal</span>
+            </div>
+        </div>
+
+        <!-- My Cards Section (Matching Reference Obsidian & Coral Pass Cards) -->
+        <div class="my_cards_section">
+            <div class="host_pass_card_dark">
+                <div style="display: flex; justify-content: space-between; align-items: center;">
+                    <span style="font-size: 0.62rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; opacity: 0.7;">VIP Master Host</span>
+                    <span style="font-size: 0.65rem; background: rgba(255,255,255,0.15); padding: 2px 7px; border-radius: 9999px;">Active</span>
+                </div>
+                <div style="display: flex; align-items: center; gap: 8px;">
+                    <div style="width: 24px; height: 18px; background: #D4AF37; border-radius: 4px;"></div>
+                    <span style="font-size: 0.78rem; font-weight: 800; letter-spacing: 0.05em;">Sir Jeff MC</span>
+                </div>
+                <div style="display: flex; justify-content: space-between; font-size: 0.65rem; opacity: 0.7;">
+                    <span>Master Pass</span>
+                    <span>Exp 12/29</span>
+                </div>
+            </div>
+
+            <div class="crew_pass_card_orange">
+                <div style="display: flex; justify-content: space-between; align-items: center;">
+                    <span style="font-size: 0.62rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; opacity: 0.9;">Crew Access</span>
+                    <span style="font-size: 0.65rem; background: rgba(255,255,255,0.25); padding: 2px 7px; border-radius: 9999px;">Live</span>
+                </div>
+                <div>
+                    <span style="font-size: 0.82rem; font-weight: 800;">4 Assigned</span>
+                </div>
+                <div style="font-size: 0.65rem; opacity: 0.85;">
+                    <span>On Site Production</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Column 2: 2x2 Metric Block & Operations Card -->
+    <div style="display: flex; flex-direction: column; gap: 14px;">
+        <div class="finexy_metric_grid">
+            <!-- Confirmed Events Card -->
+            <div class="metric_orange_card">
+                <div style="display: flex; justify-content: space-between; align-items: center;">
+                    <span style="font-size: 0.72rem; font-weight: 700; opacity: 0.9;">Confirmed Events</span>
+                    <span>🎉</span>
+                </div>
+                <div style="font-size: 2.2rem; font-weight: 800; margin: 12px 0;">
+                    @Model.ConfirmedCount
+                </div>
+                <div style="font-size: 0.7rem; font-weight: 700; opacity: 0.9;">
+                    ↑ 12% this month
+                </div>
+            </div>
+
+            <!-- Crew Payouts Card -->
+            <div class="metric_white_card">
+                <div style="display: flex; justify-content: space-between; align-items: center;">
+                    <span style="font-size: 0.72rem; font-weight: 700; color: var(--text_muted);">Crew Payouts</span>
+                    <span style="color: var(--text_muted);">ℹ</span>
+                </div>
+                <div style="font-size: 1.8rem; font-weight: 800; color: var(--text_primary); margin: 12px 0;">
+                    $@Model.TotalCrewPayouts.ToString("N0")
+                </div>
+                <div style="font-size: 0.7rem; font-weight: 700; color: var(--brand_coral);">
+                    ↓ 5% this month
+                </div>
+            </div>
+
+            <!-- Avg Booking Value Card -->
+            <div class="metric_white_card">
+                <div style="display: flex; justify-content: space-between; align-items: center;">
+                    <span style="font-size: 0.72rem; font-weight: 700; color: var(--text_muted);">Avg Booking Value</span>
+                    <span style="color: var(--text_muted);">💼</span>
+                </div>
+                <div style="font-size: 1.8rem; font-weight: 800; color: var(--text_primary); margin: 12px 0;">
+                    $@Model.AvgEventValue.ToString("N0")
+                </div>
+                <div style="font-size: 0.7rem; font-weight: 700; color: var(--brand_emerald);">
+                    ↑ 8% this month
+                </div>
+            </div>
+
+            <!-- Pending Deposits Card -->
+            <div class="metric_white_card">
+                <div style="display: flex; justify-content: space-between; align-items: center;">
+                    <span style="font-size: 0.72rem; font-weight: 700; color: var(--text_muted);">Pending Deposits</span>
+                    <span style="color: var(--text_muted);">⏳</span>
+                </div>
+                <div style="font-size: 1.8rem; font-weight: 800; color: var(--text_primary); margin: 12px 0;">
+                    $@Model.PendingDeposits.ToString("N0")
+                </div>
+                <div style="font-size: 0.7rem; font-weight: 700; color: var(--brand_gold);">
+                    4 awaiting payments
+                </div>
+            </div>
+        </div>
+
+        <!-- Production Crew Operations Card (Fills empty space seamlessly) -->
+        <div style="background: #FFFFFF; border-radius: var(--radius_card); padding: 20px 22px; box-shadow: var(--shadow_card); display: flex; flex-direction: column; justify-content: space-between; flex: 1;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+                <span style="font-size: 0.7rem; font-weight: 800; color: var(--text_muted); text-transform: uppercase; letter-spacing: 0.05em;">
+                    Production Crew Readiness
+                </span>
+                <span class="status_pill_dot status_confirmed">
+                    <span class="dot_mark"></span> 100% Ready
+                </span>
+            </div>
+
+            <div style="display: flex; align-items: center; gap: 14px; margin-bottom: 14px;">
+                <div style="display: flex; margin-left: 6px;">
+                    <div style="width: 32px; height: 32px; border-radius: 50%; background: #121417; color: #FFF; display: flex; align-items: center; justify-content: center; font-size: 0.72rem; font-weight: 800; border: 2px solid #FFF; margin-left: -6px;">A</div>
+                    <div style="width: 32px; height: 32px; border-radius: 50%; background: #FF5B26; color: #FFF; display: flex; align-items: center; justify-content: center; font-size: 0.72rem; font-weight: 800; border: 2px solid #FFF; margin-left: -6px;">D</div>
+                    <div style="width: 32px; height: 32px; border-radius: 50%; background: #0E7051; color: #FFF; display: flex; align-items: center; justify-content: center; font-size: 0.72rem; font-weight: 800; border: 2px solid #FFF; margin-left: -6px;">P</div>
+                    <div style="width: 32px; height: 32px; border-radius: 50%; background: #966A2A; color: #FFF; display: flex; align-items: center; justify-content: center; font-size: 0.72rem; font-weight: 800; border: 2px solid #FFF; margin-left: -6px;">M</div>
+                </div>
+                <div>
+                    <div style="font-weight: 800; font-size: 0.84rem; color: var(--text_primary);">4 Core Coordinators Active</div>
+                    <div style="font-size: 0.68rem; color: var(--text_muted);">Angela, Dominic, Patricia, Marco on call</div>
+                </div>
+            </div>
+
+            <div style="display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--border_fine); padding-top: 12px;">
+                <span style="font-size: 0.72rem; color: var(--text_secondary);">Upcoming Celebration: Glass Garden</span>
+                <a href="/Crew" class="btn_action_view" style="font-size: 0.72rem; padding: 6px 14px;">
+                    Payroll Ledger &rarr;
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Column 3: Total Event Revenue Chart -->
+    <div style="display: flex; flex-direction: column;">
+        <div class="finexy_chart_card" style="height: 100%;">
+            <div>
+                <div style="display: flex; justify-content: space-between; align-items: center;">
+                    <h3 style="font-size: 0.95rem; font-weight: 800; color: var(--text_primary);">Total Event Revenue</h3>
+                    <span style="font-size: 0.7rem; color: var(--brand_emerald); font-weight: 800;">+24.8% YoY</span>
+                </div>
+                <div style="display: flex; gap: 16px; margin-top: 8px; align-items: baseline;">
+                    <div>
+                        <div style="font-size: 1.55rem; font-weight: 800; color: var(--text_primary); line-height: 1.1;">$148,500</div>
+                        <span style="font-size: 0.65rem; color: var(--text_muted); font-weight: 700;">Confirmed Gross</span>
+                    </div>
+                    <div>
+                        <div style="font-size: 1.15rem; font-weight: 800; color: var(--brand_coral); line-height: 1.1;">$43,800</div>
+                        <span style="font-size: 0.65rem; color: var(--text_muted); font-weight: 700;">Crew Payroll</span>
+                    </div>
+                    <div>
+                        <div style="font-size: 1.15rem; font-weight: 800; color: var(--brand_emerald); line-height: 1.1;">$104,700</div>
+                        <span style="font-size: 0.65rem; color: var(--text_muted); font-weight: 700;">Net Retained</span>
+                    </div>
+                </div>
+
+                <div style="display: flex; gap: 14px; margin-top: 10px; font-size: 0.68rem; font-weight: 700;">
+                    <span style="display: flex; align-items: center; gap: 6px;">
+                        <span style="width: 8px; height: 8px; border-radius: 50%; background: var(--brand_coral);"></span>
+                        Confirmed Event Revenue
+                    </span>
+                    <span style="display: flex; align-items: center; gap: 6px;">
+                        <span style="width: 8px; height: 8px; border-radius: 50%; background: var(--brand_obsidian);"></span>
+                        Crew Payroll
+                    </span>
+                </div>
+            </div>
+
+            <!-- Stylized Vertical Bar Chart with Revenue Numbers (Jan to Aug) -->
+            <div class="chart_bars_container">
+                <div class="chart_bar_col">
+                    <span style="font-size: 0.62rem; font-weight: 800; color: var(--brand_coral);">$14.5k</span>
+                    <div class="chart_dual_bars">
+                        <div class="bar_obsidian" style="height: 35px;"></div>
+                        <div class="bar_coral" style="height: 70px;"></div>
+                    </div>
+                    <span class="bar_month_label">Jan</span>
+                </div>
+                <div class="chart_bar_col">
+                    <span style="font-size: 0.62rem; font-weight: 800; color: var(--brand_coral);">$16.2k</span>
+                    <div class="chart_dual_bars">
+                        <div class="bar_obsidian" style="height: 45px;"></div>
+                        <div class="bar_coral" style="height: 80px;"></div>
+                    </div>
+                    <span class="bar_month_label">Feb</span>
+                </div>
+                <div class="chart_bar_col">
+                    <span style="font-size: 0.62rem; font-weight: 800; color: var(--brand_coral);">$12.8k</span>
+                    <div class="chart_dual_bars">
+                        <div class="bar_obsidian" style="height: 38px;"></div>
+                        <div class="bar_coral" style="height: 60px;"></div>
+                    </div>
+                    <span class="bar_month_label">Mar</span>
+                </div>
+                <div class="chart_bar_col">
+                    <span style="font-size: 0.62rem; font-weight: 800; color: var(--brand_coral);">$18.5k</span>
+                    <div class="chart_dual_bars">
+                        <div class="bar_obsidian" style="height: 50px;"></div>
+                        <div class="bar_coral" style="height: 90px;"></div>
+                    </div>
+                    <span class="bar_month_label">Apr</span>
+                </div>
+                <div class="chart_bar_col">
+                    <span style="font-size: 0.62rem; font-weight: 800; color: var(--brand_coral);">$22.0k</span>
+                    <div class="chart_dual_bars">
+                        <div class="bar_obsidian" style="height: 60px;"></div>
+                        <div class="bar_coral" style="height: 105px;"></div>
+                    </div>
+                    <span class="bar_month_label">May</span>
+                </div>
+                <div class="chart_bar_col">
+                    <span style="font-size: 0.62rem; font-weight: 800; color: var(--brand_coral);">$25.4k</span>
+                    <div class="chart_dual_bars">
+                        <div class="bar_obsidian" style="height: 68px;"></div>
+                        <div class="bar_coral" style="height: 120px;"></div>
+                    </div>
+                    <span class="bar_month_label">Jun</span>
+                </div>
+                <div class="chart_bar_col">
+                    <span style="font-size: 0.62rem; font-weight: 800; color: var(--brand_coral);">$20.1k</span>
+                    <div class="chart_dual_bars">
+                        <div class="bar_obsidian" style="height: 55px;"></div>
+                        <div class="bar_coral" style="height: 100px;"></div>
+                    </div>
+                    <span class="bar_month_label">Jul</span>
+                </div>
+                <div class="chart_bar_col">
+                    <span style="font-size: 0.62rem; font-weight: 800; color: var(--brand_coral);">$23.0k</span>
+                    <div class="chart_dual_bars">
+                        <div class="bar_obsidian" style="height: 62px;"></div>
+                        <div class="bar_coral" style="height: 110px;"></div>
+                    </div>
+                    <span class="bar_month_label">Aug</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Bottom Section: Fully Expanded Recent Booking Operations Table -->
+<div class="finexy_table_panel" style="margin-top: 20px;">
+    <div class="table_head_action_bar">
+        <div>
+            <h3 style="font-size: 1.05rem; font-weight: 800; color: var(--text_primary);">Recent Booking Operations</h3>
+            <p style="font-size: 0.74rem; color: var(--text_secondary); margin-top: 2px;">
+                Click any celebration row to view full logistics, assign coordinators, or quickly toggle confirmation
+            </p>
+        </div>
+
+        <!-- Sleek Search Form with Dedicated Submit Button -->
+        <form method="get" style="display: flex; gap: 8px; align-items: center;">
+            <input type="text" name="SearchQuery" value="@Model.SearchQuery" placeholder="Search bookings or venues..." style="padding: 8px 16px; border: 1px solid var(--border_fine); border-radius: var(--radius_pill); font-size: 0.76rem; width: 240px; background: #FAFAFA;" />
+            <button type="submit" class="btn_search_submit">
+                <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                </svg>
+                Search
+            </button>
+            @if (!string.IsNullOrWhiteSpace(Model.SearchQuery))
+            {
+                <a href="/Dashboard" class="btn_outline_pill" style="padding: 7px 14px; font-size: 0.74rem;">Clear</a>
+            }
+        </form>
+    </div>
+
+    <!-- Expanded Table: Zero Scroll, Fully Displayed on Open -->
+    <table class="finexy_data_table">
+        <thead>
+            <tr>
+                <th style="width: 30px;"><input type="checkbox" /></th>
+                <th>Booking Ref</th>
+                <th>Celebration / Couple</th>
+                <th>Package Price</th>
+                <th>Status</th>
+                <th>Event Date & Call Time</th>
+                <th style="text-align: right;">Action Controls</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var b in Model.Bookings)
+            {
+                <tr style="cursor: pointer;" onclick="openEventModal(@b.Id, '@b.BookingReference', '@b.ClientNames', '@b.EventType', '@b.EventDate.ToString("MMMM dd, yyyy")', '@b.TimeSlot', '@b.VenueName', '@b.CityLocation', '@b.TotalAmount.ToString("N0")', '@b.DepositPaid.ToString("N0")', '@b.BalanceDue.ToString("N0")', '@b.BookingStatus', '@(b.Package?.Name ?? "Custom Event")', '@b.ClientPhone', '@b.ClientEmail', '@b.SpecialRequests')">
+                    <td><input type="checkbox" onclick="event.stopPropagation();" /></td>
+                    <td style="font-weight: 800; color: var(--brand_coral); font-family: monospace;">
+                        @b.BookingReference
+                    </td>
+                    <td>
+                        <div style="font-weight: 800; color: var(--text_primary); font-size: 0.85rem;">@b.ClientNames</div>
+                        <div style="font-size: 0.7rem; color: var(--text_muted);">@b.VenueName, @b.CityLocation</div>
+                    </td>
+                    <td style="font-weight: 800; color: var(--text_primary); font-size: 0.88rem;">
+                        $@b.TotalAmount.ToString("N0")
+                    </td>
+                    <td>
+                        @if (b.BookingStatus == "Completed")
+                        {
+                            <span class="status_pill_dot status_completed">
+                                <span class="dot_mark"></span> Completed
+                            </span>
+                        }
+                        else if (b.BookingStatus == "Confirmed")
+                        {
+                            <span class="status_pill_dot status_confirmed">
+                                <span class="dot_mark"></span> Confirmed
+                            </span>
+                        }
+                        else if (b.BookingStatus == "In Progress")
+                        {
+                            <span class="status_pill_dot status_inprogress">
+                                <span class="dot_mark"></span> In Progress
+                            </span>
+                        }
+                        else
+                        {
+                            <span class="status_pill_dot status_pending">
+                                <span class="dot_mark"></span> Pending Deposit
+                            </span>
+                        }
+                    </td>
+                    <td>
+                        <div style="font-weight: 700; color: var(--text_primary);">@b.EventDate.ToString("dd MMM yyyy")</div>
+                        <div style="font-size: 0.68rem; color: var(--text_muted);">@b.TimeSlot</div>
+                    </td>
+                    <td style="text-align: right; white-space: nowrap;">
+                        <!-- Dedicated Pill Button: Details & Assign -->
+                        <button type="button" class="btn_action_view" style="margin-right: 6px;" onclick="event.stopPropagation(); openEventModal(@b.Id, '@b.BookingReference', '@b.ClientNames', '@b.EventType', '@b.EventDate.ToString("MMMM dd, yyyy")', '@b.TimeSlot', '@b.VenueName', '@b.CityLocation', '@b.TotalAmount.ToString("N0")', '@b.DepositPaid.ToString("N0")', '@b.BalanceDue.ToString("N0")', '@b.BookingStatus', '@(b.Package?.Name ?? "Custom Event")', '@b.ClientPhone', '@b.ClientEmail', '@b.SpecialRequests')">
+                            Details & Assign &rarr;
+                        </button>
+
+                        <!-- Dedicated Pill Button: Quick Status Toggle -->
+                        <form method="post" asp-page-handler="UpdateStatus" style="display: inline-block;" onclick="event.stopPropagation();">
+                            <input type="hidden" name="id" value="@b.Id" />
+                            @if (b.BookingStatus != "Confirmed")
+                            {
+                                <input type="hidden" name="newStatus" value="Confirmed" />
+                                <button type="submit" class="btn_action_confirm">✓ Confirm</button>
+                            }
+                            else
+                            {
+                                <input type="hidden" name="newStatus" value="Pending Deposit" />
+                                <button type="submit" class="btn_action_pending">Set Pending</button>
+                            }
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+<!-- Clickable Event Details & Staff Assignment Popup Modal -->
+<div class="modal_backdrop" id="eventModalBackdrop" onclick="closeEventModal()">
+    <div class="modal_content_box" onclick="event.stopPropagation();">
+        <button type="button" class="modal_close_btn" onclick="closeEventModal()">✕</button>
+
+        <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 6px;">
+            <span class="brand_orange_badge" style="width: 28px; height: 28px; font-size: 0.8rem;">W</span>
+            <span style="font-size: 0.7rem; font-weight: 800; color: var(--brand_coral); text-transform: uppercase;" id="modalRef">WRH_000076</span>
+            <span class="status_pill_dot status_confirmed" id="modalStatusBadge">Confirmed</span>
+        </div>
+
+        <h2 style="font-family: var(--font_serif); font-size: 1.45rem; font-weight: 700; color: var(--text_primary); margin-bottom: 4px;" id="modalTitle">
+            Celebration Title
+        </h2>
+        <p style="font-size: 0.78rem; color: var(--text_secondary);" id="modalEventType">
+            Wedding Reception
+        </p>
+
+        <!-- Event Details Grid -->
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px; background: #F8F9FA; border: 1px solid var(--border_fine); border-radius: 14px; padding: 16px; margin: 18px 0;">
+            <div>
+                <span style="font-size: 0.68rem; font-weight: 800; color: var(--text_muted); text-transform: uppercase;">Date & Time</span>
+                <div style="font-weight: 800; font-size: 0.84rem; color: var(--text_primary); margin-top: 2px;" id="modalDateTime">December 14, 2026 • 05:00 PM to 10:00 PM</div>
+            </div>
+            <div>
+                <span style="font-size: 0.68rem; font-weight: 800; color: var(--text_muted); text-transform: uppercase;">Venue & Location</span>
+                <div style="font-weight: 800; font-size: 0.84rem; color: var(--text_primary); margin-top: 2px;" id="modalVenue">The Glass Garden, Pasig City</div>
+            </div>
+            <div>
+                <span style="font-size: 0.68rem; font-weight: 800; color: var(--text_muted); text-transform: uppercase;">Selected Package</span>
+                <div style="font-weight: 800; font-size: 0.84rem; color: var(--text_primary); margin-top: 2px;" id="modalPackage">The Well Rounded Wedding Bundle</div>
+            </div>
+            <div>
+                <span style="font-size: 0.68rem; font-weight: 800; color: var(--text_muted); text-transform: uppercase;">Financial Summary</span>
+                <div style="font-weight: 800; font-size: 0.84rem; color: var(--brand_emerald); margin-top: 2px;" id="modalFinancials">$1,450 Total ($1,450 Paid)</div>
+            </div>
+            <div style="grid-column: span 2;">
+                <span style="font-size: 0.68rem; font-weight: 800; color: var(--text_muted); text-transform: uppercase;">Client Contact & Special Program Notes</span>
+                <div style="font-size: 0.76rem; color: var(--text_primary); margin-top: 3px;" id="modalNotes">Phone: +63 917 842 1902 • Special Program Notes</div>
+            </div>
+        </div>
+
+        <!-- Crew & Staff Assignment Section -->
+        <div style="border-top: 1px solid var(--border_fine); padding-top: 16px; margin-top: 16px;">
+            <h4 style="font-size: 0.88rem; font-weight: 800; color: var(--text_primary); margin-bottom: 6px;">
+                Assigned Production Crew & Staff
+            </h4>
+            <p style="font-size: 0.72rem; color: var(--text_muted); margin-bottom: 12px;">
+                Request staff members to attend this celebration. They will receive an invitation on their Staff Portal to accept.
+            </p>
+
+            <!-- Admin Staff Request Form -->
+            <form method="post" asp-page-handler="AssignCrew" style="background: #FAFAFA; border: 1px solid var(--border_fine); border-radius: 12px; padding: 14px; margin-bottom: 14px;">
+                <input type="hidden" name="AssignBookingId" id="modalBookingIdInput" value="" />
+                <div style="display: grid; grid-template-columns: 1.4fr 1.4fr 1fr; gap: 10px; align-items: flex-end;">
+                    <div>
+                        <label style="display: block; font-size: 0.68rem; font-weight: 800; color: var(--text_secondary); margin-bottom: 4px;">Select Staff Member</label>
+                        <select name="AssignCrewId" style="width: 100%; padding: 8px 10px; border: 1px solid var(--border_fine); border-radius: 8px; font-size: 0.76rem; background: #FFFFFF;">
+                            @foreach (var c in Model.AvailableCrew)
+                            {
+                                <option value="@c.Id">@c.Name (@c.RoleTitle • $@c.RatePerEvent.ToString("N0"))</option>
+                            }
+                        </select>
+                    </div>
+                    <div>
+                        <label style="display: block; font-size: 0.68rem; font-weight: 800; color: var(--text_secondary); margin-bottom: 4px;">Role in Event</label>
+                        <input type="text" name="AssignRole" placeholder="e.g. Head Coordinator" value="Lead Event Coordinator" style="width: 100%; padding: 8px 10px; border: 1px solid var(--border_fine); border-radius: 8px; font-size: 0.76rem; background: #FFFFFF;" />
+                    </div>
+                    <div>
+                        <button type="submit" class="btn_modal_submit">
+                            + Send Request
+                        </button>
+                    </div>
+                </div>
+            </form>
+
+            <div style="font-size: 0.72rem; color: var(--text_secondary); line-height: 1.4;">
+                <strong>Staff Status Sync:</strong> When requested by Sir Jeff, the staff member gets an instant alert on the Staff Portal with buttons to review event logistics and accept or decline.
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function openEventModal(id, ref, names, type, dateStr, timeSlot, venue, city, total, paid, balance, status, pkgName, phone, email, notes) {
+        document.getElementById('modalBookingIdInput').value = id;
+        document.getElementById('modalRef').innerText = ref;
+        document.getElementById('modalTitle').innerText = names;
+        document.getElementById('modalEventType').innerText = type + ' • ' + pkgName;
+        document.getElementById('modalDateTime').innerText = dateStr + ' • ' + timeSlot;
+        document.getElementById('modalVenue').innerText = venue + ', ' + city;
+        document.getElementById('modalPackage').innerText = pkgName;
+        document.getElementById('modalFinancials').innerText = '$' + total + ' Total ($' + paid + ' Paid • $' + balance + ' Balance Due)';
+        document.getElementById('modalNotes').innerText = 'Phone: ' + phone + ' • Email: ' + email + (notes ? ' • Note: ' + notes : '');
+        
+        const badge = document.getElementById('modalStatusBadge');
+        badge.innerText = status;
+        badge.className = 'status_pill_dot ' + (status === 'Confirmed' || status === 'Completed' ? 'status_confirmed' : (status === 'In Progress' ? 'status_inprogress' : 'status_pending'));
+
+        document.getElementById('eventModalBackdrop').classList.add('active');
+    }
+
+    function closeEventModal() {
+        document.getElementById('eventModalBackdrop').classList.remove('active');
+    }
+</script>

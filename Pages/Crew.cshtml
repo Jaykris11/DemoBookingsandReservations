@@ -1,0 +1,217 @@
+@page
+@model WellRoundedHost.Pages.CrewModel
+@{
+    ViewData["Title"] = "Crew Attendance & Payroll Suite";
+}
+
+<!-- Top Action Header -->
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+    <div>
+        <h1 style="font-size: 1.6rem; font-weight: 800; color: var(--text_primary);">
+            Crew Attendance & Payroll Operations
+        </h1>
+        <p style="font-size: 0.8rem; color: var(--text_secondary); margin-top: 2px;">
+            Calculate coordinator compensation, event attendance logs, and staff roster
+        </p>
+    </div>
+    <div style="display: flex; gap: 12px; align-items: center;">
+        <a href="/Staff" class="btn_search_submit" style="text-decoration: none; padding: 10px 20px;">
+            Open Staff Crew Portal &rarr;
+        </a>
+    </div>
+</div>
+
+<!-- 3 KPI Summary Cards for Payroll -->
+<div style="display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 16px; margin-bottom: 20px;">
+    <div style="background: #FFFFFF; border: 1px solid var(--border_fine); border-radius: 20px; padding: 22px; box-shadow: var(--shadow_card);">
+        <span style="font-size: 0.68rem; font-weight: 800; color: var(--text_muted); text-transform: uppercase; letter-spacing: 0.05em;">
+            Total Payroll Payable (Based on Completed Events)
+        </span>
+        <div style="font-size: 2.2rem; font-weight: 800; color: var(--brand_emerald); margin: 6px 0; line-height: 1.1;">
+            $@Model.TotalPayrollLiability.ToString("N0")
+        </div>
+        <div style="font-size: 0.74rem; color: var(--text_secondary); font-weight: 600;">
+            Cumulative pay calculated as (Pay Rate × Completed Celebrations)
+        </div>
+    </div>
+
+    <div style="background: #FFFFFF; border: 1px solid var(--border_fine); border-radius: 20px; padding: 22px; box-shadow: var(--shadow_card);">
+        <span style="font-size: 0.68rem; font-weight: 800; color: var(--text_muted); text-transform: uppercase; letter-spacing: 0.05em;">
+            Active Team Roster
+        </span>
+        <div style="font-size: 2.2rem; font-weight: 800; color: var(--text_primary); margin: 6px 0; line-height: 1.1;">
+            @Model.CrewList.Count Coordinators
+        </div>
+        <div style="font-size: 0.74rem; color: var(--brand_coral); font-weight: 700;">
+            100% on duty attendance readiness
+        </div>
+    </div>
+
+    <div style="background: #FFFFFF; border: 1px solid var(--border_fine); border-radius: 20px; padding: 22px; box-shadow: var(--shadow_card);">
+        <span style="font-size: 0.68rem; font-weight: 800; color: var(--text_muted); text-transform: uppercase; letter-spacing: 0.05em;">
+            Total Celebrations Staffed
+        </span>
+        <div style="font-size: 2.2rem; font-weight: 800; color: var(--text_primary); margin: 6px 0; line-height: 1.1;">
+            @Model.TotalEventsStaffed Events
+        </div>
+        <div style="font-size: 0.74rem; color: var(--brand_emerald); font-weight: 700;">
+            Grand Receptions & Corporate Galas
+        </div>
+    </div>
+</div>
+
+<!-- Main Crew Roster Table Card -->
+<div class="finexy_table_panel" style="margin-bottom: 24px;">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px;">
+        <div>
+            <h3 style="font-size: 1.1rem; font-weight: 800; color: var(--text_primary);">
+                Production Crew Roster & Compensation Breakdown
+            </h3>
+            <p style="font-size: 0.74rem; color: var(--text_secondary); margin-top: 2px;">
+                See exact amounts payable based on completed celebrations attended
+            </p>
+        </div>
+        <span class="status_pill_dot status_confirmed">
+            <span class="dot_mark"></span> All Staff Active
+        </span>
+    </div>
+
+    <table class="finexy_data_table">
+        <thead>
+            <tr>
+                <th>Staff Member</th>
+                <th>Assigned Position</th>
+                <th>Pay Rate Per Event</th>
+                <th>Completed Events</th>
+                <th style="color: var(--brand_emerald);">Total Compensation Owed</th>
+                <th>Payout Status</th>
+                <th style="text-align: right;">Attendance Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var crew in Model.CrewList)
+            {
+                var totalOwed = crew.RatePerEvent * crew.CompletedEventsCount;
+                <tr>
+                    <td>
+                        <div style="display: flex; align-items: center; gap: 12px;">
+                            <div style="width: 38px; height: 38px; border-radius: 50%; background: var(--brand_obsidian); color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 0.8rem; font-weight: 800;">
+                                @crew.Name.Substring(0, 1)
+                            </div>
+                            <div>
+                                <div style="font-weight: 800; color: var(--text_primary); font-size: 0.86rem;">@crew.Name</div>
+                                <div style="font-size: 0.68rem; color: var(--text_muted); font-family: monospace;">@crew.Phone</div>
+                            </div>
+                        </div>
+                    </td>
+                    <td>
+                        <span style="font-weight: 700; color: var(--text_primary);">@crew.RoleTitle</span>
+                        <div style="font-size: 0.68rem; color: var(--text_muted);">Lead Production Team</div>
+                    </td>
+                    <td>
+                        <strong style="font-size: 0.88rem; color: var(--text_primary);">$@crew.RatePerEvent.ToString("N0")</strong>
+                        <div style="font-size: 0.65rem; color: var(--text_muted);">Per Celebration</div>
+                    </td>
+                    <td>
+                        <span style="background: #F3F4F6; color: var(--text_primary); padding: 4px 12px; border-radius: 9999px; font-weight: 800; font-size: 0.76rem;">
+                            @crew.CompletedEventsCount Celebrations
+                        </span>
+                    </td>
+                    <td>
+                        <div style="font-size: 1.1rem; font-weight: 800; color: var(--brand_emerald); line-height: 1.1;">
+                            $@totalOwed.ToString("N0")
+                        </div>
+                        <div style="font-size: 0.65rem; color: var(--text_muted); margin-top: 2px;">
+                            (@crew.CompletedEventsCount × $@crew.RatePerEvent.ToString("N0"))
+                        </div>
+                    </td>
+                    <td>
+                        <span class="status_pill_dot status_confirmed">
+                            <span class="dot_mark"></span> Disbursed & Ready
+                        </span>
+                    </td>
+                    <td style="text-align: right;">
+                        <form method="post" asp-page-handler="AddBonus" style="display: inline-block;">
+                            <input type="hidden" name="id" value="@crew.Id" />
+                            <button type="submit" class="btn_action_confirm" style="padding: 7px 14px; font-size: 0.72rem;">
+                                + Log Event Attendance
+                            </button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+<!-- Upcoming Event Assignments & Payout Schedule Card -->
+<div class="finexy_table_panel">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px;">
+        <div>
+            <h3 style="font-size: 1.05rem; font-weight: 800; color: var(--text_primary);">
+                Upcoming Event Staff Assignments & Payout Schedule
+            </h3>
+            <p style="font-size: 0.74rem; color: var(--text_secondary); margin-top: 2px;">
+                Coordinators scheduled for confirmed celebrations and offered pay amounts
+            </p>
+        </div>
+        <span class="status_pill_dot status_inprogress">
+            <span class="dot_mark"></span> @Model.UpcomingAssignments.Count Assignments
+        </span>
+    </div>
+
+    <table class="finexy_data_table">
+        <thead>
+            <tr>
+                <th>Booking Ref</th>
+                <th>Celebration / Couple</th>
+                <th>Assigned Staff Member</th>
+                <th>Designated Role</th>
+                <th>Event Date & Call Time</th>
+                <th>Offered Compensation</th>
+                <th style="text-align: right;">Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var assign in Model.UpcomingAssignments)
+            {
+                <tr>
+                    <td style="font-weight: 800; color: var(--brand_coral); font-family: monospace;">
+                        @(assign.Booking?.BookingReference ?? "WRH_EVENT")
+                    </td>
+                    <td>
+                        <div style="font-weight: 800; color: var(--text_primary);">@(assign.Booking?.ClientNames ?? "Wedding")</div>
+                        <div style="font-size: 0.68rem; color: var(--text_muted);">@(assign.Booking?.VenueName ?? "Venue"), @(assign.Booking?.CityLocation ?? "City")</div>
+                    </td>
+                    <td>
+                        <strong style="color: var(--text_primary);">@(assign.CrewMember?.Name ?? "Coordinator")</strong>
+                    </td>
+                    <td>
+                        <span style="font-weight: 700; color: var(--text_secondary);">@assign.RoleInEvent</span>
+                    </td>
+                    <td>
+                        <div style="font-weight: 700; color: var(--text_primary);">@(assign.Booking?.EventDate.ToString("dd MMMM yyyy") ?? "Date")</div>
+                        <div style="font-size: 0.68rem; color: var(--text_muted);">@(assign.Booking?.TimeSlot ?? "05:00 PM to 10:00 PM")</div>
+                    </td>
+                    <td>
+                        <strong style="color: var(--brand_emerald); font-size: 0.88rem;">$@assign.FeeOffered.ToString("N0")</strong>
+                    </td>
+                    <td style="text-align: right;">
+                        @if (assign.Status == "Accepted")
+                        {
+                            <span class="status_pill_dot status_confirmed">
+                                <span class="dot_mark"></span> Accepted
+                            </span>
+                        }
+                        else
+                        {
+                            <span class="status_pill_dot status_pending">
+                                <span class="dot_mark"></span> Requested
+                            </span>
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

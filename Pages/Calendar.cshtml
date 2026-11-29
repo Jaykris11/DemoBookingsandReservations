@@ -1,0 +1,92 @@
+@page
+@model WellRoundedHost.Pages.CalendarModel
+@{
+    ViewData["Title"] = "Master Event Calendar";
+}
+
+<!-- Calendar Top Control Header -->
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+    <div>
+        <h1 style="font-size: 1.6rem; font-weight: 800; color: var(--text_primary);">
+            Master Celebration Schedule
+        </h1>
+        <p style="font-size: 0.8rem; color: var(--text_secondary); margin-top: 2px;">
+            Visual calendar of confirmed weddings, debuts, and corporate hosting dates
+        </p>
+    </div>
+    <div style="display: flex; gap: 10px; align-items: center;">
+        <div style="background: #FFFFFF; border: 1px solid var(--border_fine); border-radius: var(--radius_pill); display: flex; padding: 3px;">
+            <span style="background: var(--brand_obsidian); color: #FFFFFF; padding: 6px 14px; border-radius: var(--radius_pill); font-size: 0.74rem; font-weight: 700;">Month View</span>
+            <span style="color: var(--text_secondary); padding: 6px 14px; border-radius: var(--radius_pill); font-size: 0.74rem; font-weight: 700; cursor: pointer;">Week View</span>
+        </div>
+        <a href="/Reserve" target="_blank" class="btn_black_pill" style="padding: 8px 18px; font-size: 0.76rem; background: var(--brand_coral);">
+            + Add Booking
+        </a>
+    </div>
+</div>
+
+<!-- Calendar Grid Card Container -->
+<div class="finexy_table_panel">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+        <h2 style="font-family: var(--font_serif); font-size: 1.35rem; font-weight: 700; color: var(--text_primary);">
+            @Model.CurrentMonth.ToString("MMMM yyyy")
+        </h2>
+        <div style="display: flex; gap: 8px;">
+            <span class="btn_outline_pill" style="padding: 5px 14px; font-size: 0.74rem;">&larr; Previous</span>
+            <span class="btn_outline_pill" style="padding: 5px 14px; font-size: 0.74rem;">Today</span>
+            <span class="btn_outline_pill" style="padding: 5px 14px; font-size: 0.74rem;">Next &rarr;</span>
+        </div>
+    </div>
+
+    <!-- Days of Week Header -->
+    <div style="display: grid; grid-template-columns: repeat(7, 1fr); gap: 10px; text-align: center; margin-bottom: 10px;">
+        <div style="font-size: 0.7rem; font-weight: 800; color: var(--text_muted); text-transform: uppercase;">Sun</div>
+        <div style="font-size: 0.7rem; font-weight: 800; color: var(--text_muted); text-transform: uppercase;">Mon</div>
+        <div style="font-size: 0.7rem; font-weight: 800; color: var(--text_muted); text-transform: uppercase;">Tue</div>
+        <div style="font-size: 0.7rem; font-weight: 800; color: var(--text_muted); text-transform: uppercase;">Wed</div>
+        <div style="font-size: 0.7rem; font-weight: 800; color: var(--text_muted); text-transform: uppercase;">Thu</div>
+        <div style="font-size: 0.7rem; font-weight: 800; color: var(--text_muted); text-transform: uppercase;">Fri</div>
+        <div style="font-size: 0.7rem; font-weight: 800; color: var(--text_muted); text-transform: uppercase;">Sat</div>
+    </div>
+
+    <!-- Days Grid (28 Days / 4 Weeks) -->
+    <div style="display: grid; grid-template-columns: repeat(7, 1fr); gap: 10px;">
+        @{
+            var startDay = DateTime.Today.AddDays(-(int)DateTime.Today.DayOfWeek);
+            for (int dayIdx = 0; dayIdx < 28; dayIdx++)
+            {
+                var thisDay = startDay.AddDays(dayIdx);
+                var dayEvents = Model.MonthEvents.Where(e => e.EventDate.Date == thisDay.Date).ToList();
+                var isToday = (thisDay.Date == DateTime.Today);
+
+                <div style="min-height: 110px; border: 1px solid @(isToday ? "var(--brand_coral)" : "var(--border_fine)"); border-radius: 14px; padding: 10px; background: @(isToday ? "var(--brand_coral_soft)" : "#FAFAFA"); display: flex; flex-direction: column; justify-content: space-between;">
+                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                        <span style="font-size: 0.82rem; font-weight: 800; color: @(isToday ? "var(--brand_coral)" : "var(--text_primary)");">
+                            @thisDay.Day
+                        </span>
+                        @if (dayEvents.Any())
+                        {
+                            <span style="background: var(--brand_coral); color: #FFFFFF; font-size: 0.62rem; font-weight: 800; padding: 1px 7px; border-radius: 9999px;">
+                                @dayEvents.Count Event
+                            </span>
+                        }
+                    </div>
+
+                    <div style="display: flex; flex-direction: column; gap: 6px; margin-top: 8px;">
+                        @foreach (var ev in dayEvents)
+                        {
+                            <div style="background: #FFFFFF; border-left: 3px solid var(--brand_coral); border-radius: 8px; padding: 6px 8px; box-shadow: 0 1px 4px rgba(0,0,0,0.04);">
+                                <div style="font-size: 0.72rem; font-weight: 800; color: var(--text_primary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">
+                                    @ev.ClientNames
+                                </div>
+                                <div style="font-size: 0.65rem; color: var(--text_muted);">
+                                    @ev.TimeSlot
+                                </div>
+                            </div>
+                        }
+                    </div>
+                </div>
+            }
+        }
+    </div>
+</div>
