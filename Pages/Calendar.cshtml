@@ -15,78 +15,153 @@
         </p>
     </div>
     <div style="display: flex; gap: 10px; align-items: center;">
-        <div style="background: #FFFFFF; border: 1px solid var(--border_fine); border-radius: var(--radius_pill); display: flex; padding: 3px;">
-            <span style="background: var(--brand_obsidian); color: #FFFFFF; padding: 6px 14px; border-radius: var(--radius_pill); font-size: 0.74rem; font-weight: 700;">Month View</span>
-            <span style="color: var(--text_secondary); padding: 6px 14px; border-radius: var(--radius_pill); font-size: 0.74rem; font-weight: 700; cursor: pointer;">Week View</span>
-        </div>
-        <a href="/Reserve" target="_blank" class="btn_black_pill" style="padding: 8px 18px; font-size: 0.76rem; background: var(--brand_coral);">
-            + Add Booking
+        <a href="/Reserve" target="_blank" class="btn_black_pill" style="padding: 9px 18px; font-size: 0.78rem; background: var(--brand_coral); text-decoration: none;">
+            + Add New Reservation
         </a>
     </div>
 </div>
 
 <!-- Calendar Grid Card Container -->
 <div class="finexy_table_panel">
-    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
-        <h2 style="font-family: var(--font_serif); font-size: 1.35rem; font-weight: 700; color: var(--text_primary);">
-            @Model.CurrentMonth.ToString("MMMM yyyy")
-        </h2>
-        <div style="display: flex; gap: 8px;">
-            <span class="btn_outline_pill" style="padding: 5px 14px; font-size: 0.74rem;">&larr; Previous</span>
-            <span class="btn_outline_pill" style="padding: 5px 14px; font-size: 0.74rem;">Today</span>
-            <span class="btn_outline_pill" style="padding: 5px 14px; font-size: 0.74rem;">Next &rarr;</span>
+    <!-- Month Title and Interactive Navigation Controls -->
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 22px; flex-wrap: wrap; gap: 12px;">
+        <div>
+            <h2 style="font-family: var(--font_serif); font-size: 1.55rem; font-weight: 700; color: var(--text_primary);">
+                @Model.CurrentMonth.ToString("MMMM yyyy")
+            </h2>
+            <span style="font-size: 0.74rem; color: var(--text_secondary); font-weight: 600;">
+                @Model.MonthEvents.Count Scheduled Celebrations in this range
+            </span>
+        </div>
+
+        <!-- Fully Functional Previous, Today, Next Action Controls -->
+        <div style="display: flex; gap: 8px; align-items: center;">
+            <a href="/Calendar?year=@Model.PreviousMonth.Year&month=@Model.PreviousMonth.Month" class="btn_outline_pill" style="text-decoration: none; padding: 7px 16px; font-size: 0.76rem; font-weight: 700;">
+                &larr; Previous
+            </a>
+            <a href="/Calendar" class="btn_outline_pill" style="text-decoration: none; padding: 7px 16px; font-size: 0.76rem; font-weight: 800; background: #FAFAFA;">
+                Today
+            </a>
+            <a href="/Calendar?year=@Model.NextMonth.Year&month=@Model.NextMonth.Month" class="btn_outline_pill" style="text-decoration: none; padding: 7px 16px; font-size: 0.76rem; font-weight: 700;">
+                Next &rarr;
+            </a>
         </div>
     </div>
 
     <!-- Days of Week Header -->
-    <div style="display: grid; grid-template-columns: repeat(7, 1fr); gap: 10px; text-align: center; margin-bottom: 10px;">
-        <div style="font-size: 0.7rem; font-weight: 800; color: var(--text_muted); text-transform: uppercase;">Sun</div>
-        <div style="font-size: 0.7rem; font-weight: 800; color: var(--text_muted); text-transform: uppercase;">Mon</div>
-        <div style="font-size: 0.7rem; font-weight: 800; color: var(--text_muted); text-transform: uppercase;">Tue</div>
-        <div style="font-size: 0.7rem; font-weight: 800; color: var(--text_muted); text-transform: uppercase;">Wed</div>
-        <div style="font-size: 0.7rem; font-weight: 800; color: var(--text_muted); text-transform: uppercase;">Thu</div>
-        <div style="font-size: 0.7rem; font-weight: 800; color: var(--text_muted); text-transform: uppercase;">Fri</div>
-        <div style="font-size: 0.7rem; font-weight: 800; color: var(--text_muted); text-transform: uppercase;">Sat</div>
+    <div style="display: grid; grid-template-columns: repeat(7, 1fr); gap: 10px; text-align: center; margin-bottom: 12px;">
+        <div style="font-size: 0.72rem; font-weight: 800; color: var(--text_muted); text-transform: uppercase; letter-spacing: 0.05em;">Sun</div>
+        <div style="font-size: 0.72rem; font-weight: 800; color: var(--text_muted); text-transform: uppercase; letter-spacing: 0.05em;">Mon</div>
+        <div style="font-size: 0.72rem; font-weight: 800; color: var(--text_muted); text-transform: uppercase; letter-spacing: 0.05em;">Tue</div>
+        <div style="font-size: 0.72rem; font-weight: 800; color: var(--text_muted); text-transform: uppercase; letter-spacing: 0.05em;">Wed</div>
+        <div style="font-size: 0.72rem; font-weight: 800; color: var(--text_muted); text-transform: uppercase; letter-spacing: 0.05em;">Thu</div>
+        <div style="font-size: 0.72rem; font-weight: 800; color: var(--text_muted); text-transform: uppercase; letter-spacing: 0.05em;">Fri</div>
+        <div style="font-size: 0.72rem; font-weight: 800; color: var(--text_muted); text-transform: uppercase; letter-spacing: 0.05em;">Sat</div>
     </div>
 
-    <!-- Days Grid (28 Days / 4 Weeks) -->
+    <!-- Calendar Month Matrix Grid -->
     <div style="display: grid; grid-template-columns: repeat(7, 1fr); gap: 10px;">
-        @{
-            var startDay = DateTime.Today.AddDays(-(int)DateTime.Today.DayOfWeek);
-            for (int dayIdx = 0; dayIdx < 28; dayIdx++)
-            {
-                var thisDay = startDay.AddDays(dayIdx);
-                var dayEvents = Model.MonthEvents.Where(e => e.EventDate.Date == thisDay.Date).ToList();
-                var isToday = (thisDay.Date == DateTime.Today);
+        @for (int dayIdx = 0; dayIdx < Model.TotalCalendarDays; dayIdx++)
+        {
+            var thisDay = Model.StartCalendarDate.AddDays(dayIdx);
+            var isCurrentMonth = (thisDay.Month == Model.CurrentMonth.Month);
+            var isToday = (thisDay.Date == DateTime.Today);
+            var dayEvents = Model.MonthEvents.Where(e => e.EventDate.Date == thisDay.Date).ToList();
 
-                <div style="min-height: 110px; border: 1px solid @(isToday ? "var(--brand_coral)" : "var(--border_fine)"); border-radius: 14px; padding: 10px; background: @(isToday ? "var(--brand_coral_soft)" : "#FAFAFA"); display: flex; flex-direction: column; justify-content: space-between;">
-                    <div style="display: flex; justify-content: space-between; align-items: center;">
-                        <span style="font-size: 0.82rem; font-weight: 800; color: @(isToday ? "var(--brand_coral)" : "var(--text_primary)");">
-                            @thisDay.Day
+            <div style="min-height: 118px; border: 1px solid @(isToday ? "var(--brand_coral)" : (isCurrentMonth ? "var(--border_fine)" : "#EBECEF")); border-radius: 14px; padding: 10px; background: @(isToday ? "var(--brand_coral_soft)" : (isCurrentMonth ? "#FFFFFF" : "#F8F9FA")); opacity: @(isCurrentMonth ? "1" : "0.55"); display: flex; flex-direction: column; justify-content: space-between; transition: all 0.15s ease;">
+                <div style="display: flex; justify-content: space-between; align-items: center;">
+                    <span style="font-size: 0.84rem; font-weight: @(isToday ? "800" : (isCurrentMonth ? "700" : "500")); color: @(isToday ? "var(--brand_coral)" : (isCurrentMonth ? "var(--text_primary)" : "var(--text_muted)"));">
+                        @thisDay.Day
+                    </span>
+                    @if (dayEvents.Any())
+                    {
+                        <span style="background: var(--brand_coral); color: #FFFFFF; font-size: 0.62rem; font-weight: 800; padding: 2px 8px; border-radius: 9999px;">
+                            @dayEvents.Count Celebrations
                         </span>
-                        @if (dayEvents.Any())
-                        {
-                            <span style="background: var(--brand_coral); color: #FFFFFF; font-size: 0.62rem; font-weight: 800; padding: 1px 7px; border-radius: 9999px;">
-                                @dayEvents.Count Event
-                            </span>
-                        }
-                    </div>
-
-                    <div style="display: flex; flex-direction: column; gap: 6px; margin-top: 8px;">
-                        @foreach (var ev in dayEvents)
-                        {
-                            <div style="background: #FFFFFF; border-left: 3px solid var(--brand_coral); border-radius: 8px; padding: 6px 8px; box-shadow: 0 1px 4px rgba(0,0,0,0.04);">
-                                <div style="font-size: 0.72rem; font-weight: 800; color: var(--text_primary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">
-                                    @ev.ClientNames
-                                </div>
-                                <div style="font-size: 0.65rem; color: var(--text_muted);">
-                                    @ev.TimeSlot
-                                </div>
-                            </div>
-                        }
-                    </div>
+                    }
                 </div>
-            }
+
+                <div style="display: flex; flex-direction: column; gap: 6px; margin-top: 8px;">
+                    @foreach (var ev in dayEvents)
+                    {
+                        <div style="background: #FFFFFF; border-left: 3px solid var(--brand_coral); border-radius: 8px; padding: 6px 8px; box-shadow: 0 1px 4px rgba(0,0,0,0.05); cursor: pointer;" onclick="openCalendarEventModal('@ev.BookingReference', '@ev.ClientNames', '@ev.EventType', '@ev.EventDate.ToString("MMMM dd, yyyy")', '@ev.TimeSlot', '@ev.VenueName', '@ev.CityLocation', '@(ev.Package?.Name ?? "Custom Event")', '@ev.TotalAmount.ToString("N0")', '@ev.BookingStatus')">
+                            <div style="font-size: 0.72rem; font-weight: 800; color: var(--text_primary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">
+                                @ev.ClientNames
+                            </div>
+                            <div style="font-size: 0.65rem; color: var(--text_muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">
+                                @ev.VenueName
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
         }
     </div>
 </div>
+
+<!-- Calendar Celebration Details Modal -->
+<div class="modal_backdrop" id="calEventModalBackdrop" onclick="closeCalendarEventModal()">
+    <div class="modal_content_box" onclick="event.stopPropagation();">
+        <button type="button" class="modal_close_btn" onclick="closeCalendarEventModal()">✕</button>
+
+        <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 6px;">
+            <span class="brand_orange_badge" style="width: 28px; height: 28px; font-size: 0.8rem;">W</span>
+            <span style="font-size: 0.7rem; font-weight: 800; color: var(--brand_coral); text-transform: uppercase;" id="calModalRef">WRH_000076</span>
+            <span class="status_pill_dot status_confirmed" id="calModalStatusBadge">Confirmed</span>
+        </div>
+
+        <h2 style="font-family: var(--font_serif); font-size: 1.45rem; font-weight: 700; color: var(--text_primary); margin-bottom: 4px;" id="calModalTitle">
+            Celebration Title
+        </h2>
+        <p style="font-size: 0.78rem; color: var(--text_secondary);" id="calModalEventType">
+            Wedding Reception
+        </p>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px; background: #F8F9FA; border: 1px solid var(--border_fine); border-radius: 14px; padding: 16px; margin: 18px 0;">
+            <div>
+                <span style="font-size: 0.68rem; font-weight: 800; color: var(--text_muted); text-transform: uppercase;">Date & Call Time</span>
+                <div style="font-weight: 800; font-size: 0.84rem; color: var(--text_primary); margin-top: 2px;" id="calModalDateTime">December 14, 2026 • 05:00 PM to 10:00 PM</div>
+            </div>
+            <div>
+                <span style="font-size: 0.68rem; font-weight: 800; color: var(--text_muted); text-transform: uppercase;">Venue & City</span>
+                <div style="font-weight: 800; font-size: 0.84rem; color: var(--text_primary); margin-top: 2px;" id="calModalVenue">The Glass Garden, Pasig City</div>
+            </div>
+            <div>
+                <span style="font-size: 0.68rem; font-weight: 800; color: var(--text_muted); text-transform: uppercase;">Selected Package</span>
+                <div style="font-weight: 800; font-size: 0.84rem; color: var(--text_primary); margin-top: 2px;" id="calModalPackage">The Well Rounded Wedding Bundle</div>
+            </div>
+            <div>
+                <span style="font-size: 0.68rem; font-weight: 800; color: var(--text_muted); text-transform: uppercase;">Financial Contract</span>
+                <div style="font-weight: 800; font-size: 0.84rem; color: var(--brand_emerald); margin-top: 2px;" id="calModalFinancials">$1,450 Total</div>
+            </div>
+        </div>
+
+        <div style="display: flex; justify-content: flex-end; gap: 10px;">
+            <a href="/Bookings" class="btn_black_pill" style="padding: 8px 18px; font-size: 0.76rem; text-decoration: none;">
+                Open in Bookings Register &rarr;
+            </a>
+        </div>
+    </div>
+</div>
+
+<script>
+    function openCalendarEventModal(ref, names, type, dateStr, timeSlot, venue, city, pkgName, total, status) {
+        document.getElementById('calModalRef').innerText = ref;
+        document.getElementById('calModalTitle').innerText = names;
+        document.getElementById('calModalEventType').innerText = type + ' • ' + pkgName;
+        document.getElementById('calModalDateTime').innerText = dateStr + ' • ' + timeSlot;
+        document.getElementById('calModalVenue').innerText = venue + ', ' + city;
+        document.getElementById('calModalPackage').innerText = pkgName;
+        document.getElementById('calModalFinancials').innerText = '$' + total + ' Total Contract Value';
+        
+        const badge = document.getElementById('calModalStatusBadge');
+        badge.innerText = status;
+        badge.className = 'status_pill_dot ' + (status === 'Confirmed' || status === 'Completed' ? 'status_confirmed' : (status === 'In Progress' ? 'status_inprogress' : 'status_pending'));
+
+        document.getElementById('calEventModalBackdrop').classList.add('active');
+    }
+
+    function closeCalendarEventModal() {
+        document.getElementById('calEventModalBackdrop').classList.remove('active');
+    }
+</script>
