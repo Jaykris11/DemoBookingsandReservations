@@ -7,7 +7,7 @@ namespace WellRoundedHost.Pages
     {
         public IActionResult OnGet()
         {
-            return RedirectToPage("/Reserve");
+            return RedirectToPage("/Dashboard");
         }
     }
 }
